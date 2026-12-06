@@ -1,0 +1,49 @@
+<h3 class="mb-3">Weather</h3>
+
+<div class="row g-2 mb-3">
+  <div class="col-md-4">
+    <select #citySelect class="form-select" (change)="onCityChange(citySelect.value)">
+      @for (c of cities; track c.name) {
+        <option [value]="c.name">{{ c.name }}</option>
+      }
+    </select>
+  </div>
+  <div class="col-auto">
+    <button class="btn btn-outline-primary" (click)="load()" [disabled]="loading()">Refresh</button>
+  </div>
+</div>
+
+@if (loading()) {
+  <div class="text-muted">Chargement de la météo...</div>
+}
+
+@if (error()) {
+  <div class="alert alert-danger">{{ error() }}</div>
+}
+
+@if (weather(); as w) {
+  <div class="card">
+    <div class="card-header">Current weather: {{ selectedCity().name }}</div>
+    <div class="card-body">
+      <div class="row text-center g-3">
+        <div class="col-6 col-md-3">
+          <div class="display-6">{{ w.temperature }} °C</div>
+          <div class="text-muted">Temperature</div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="display-6">{{ w.humidity }} %</div>
+          <div class="text-muted">Humidity</div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="display-6">{{ w.windSpeed }} km/h</div>
+          <div class="text-muted">Wind Speed</div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="display-6">{{ w.condition }}</div>
+          <div class="text-muted">Weather</div>
+        </div>
+      </div>
+    </div>
+    <div class="card-footer text-muted small">Measured at {{ w.time }} · Source: Open-Meteo</div>
+  </div>
+}

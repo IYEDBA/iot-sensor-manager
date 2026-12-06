@@ -1,0 +1,31 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand fw-semibold" routerLink="/dashboard" (click)="close()">📡 IoT Sensor Manager</a>
+
+    <!-- Bouton hamburger (visible sur téléphone et tablette) -->
+    <button class="navbar-toggler" type="button" (click)="toggle()">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" [class.show]="menuOpen()">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/dashboard" routerLinkActive="active"
+             [routerLinkActiveOptions]="{ exact: true }" (click)="close()">Dashboard</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/sensors" routerLinkActive="active"
+             [routerLinkActiveOptions]="{ exact: true }" (click)="close()">Sensors</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/sensors/add" routerLinkActive="active"
+             [routerLinkActiveOptions]="{ exact: true }" (click)="close()">Add Sensor</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/weather" routerLinkActive="active"
+             [routerLinkActiveOptions]="{ exact: true }" (click)="close()">Weather</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>

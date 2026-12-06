@@ -1,0 +1,22 @@
+<div [class]="'card h-100 border-' + color">
+  <div class="card-body">
+    <div class="d-flex justify-content-between align-items-start mb-2">
+      <h5 class="card-title mb-0">{{ sensor.name }}</h5>
+      <span [class]="'badge bg-' + color">{{ sensor.status }}</span>
+    </div>
+
+    <p class="text-muted small mb-2">{{ sensor.type }} · {{ sensor.location }}</p>
+
+    <div class="display-6">
+      {{ sensor.value }} <small class="fs-5">{{ sensor.unit }}</small>
+    </div>
+    <div class="text-muted small">Threshold: {{ sensor.threshold }} {{ sensor.unit }}</div>
+  </div>
+
+  <!-- Chaque bouton envoie un événement au parent avec @Output -->
+  <div class="card-footer bg-transparent d-flex gap-1">
+    <button class="btn btn-sm btn-info" (click)="viewDetails.emit(sensor)">View Details</button>
+    <button class="btn btn-sm btn-warning" (click)="edit.emit(sensor)">Edit</button>
+    <button class="btn btn-sm btn-danger ms-auto" (click)="remove.emit(sensor)">Delete</button>
+  </div>
+</div>

@@ -1,0 +1,36 @@
+<h3 class="mb-3">Sensors</h3>
+
+<!-- Recherche et filtre -->
+<div class="row g-2 mb-3">
+  <div class="col-md-8">
+    <input #search type="text" class="form-control"
+           placeholder="Search by name, type or location..."
+           (input)="searchTerm.set(search.value)" />
+  </div>
+  <div class="col-md-4">
+    <select #status class="form-select" (change)="statusFilter.set(status.value)">
+      @for (f of filters; track f) {
+        <option [value]="f">{{ f }}</option>
+      }
+    </select>
+  </div>
+</div>
+
+<p class="text-muted small">{{ filteredSensors().length }} / {{ sensors().length }} sensor(s)</p>
+
+<!-- Une carte par capteur : @Input vers l'enfant, @Output vers le parent -->
+<div class="row g-3">
+  @for (sensor of filteredSensors(); track sensor.id) {
+    <div class="col-12 col-md-6 col-lg-4">
+      <app-sensor-card
+        [sensor]="sensor"
+        (viewDetails)="onViewDetails($event)"
+        (edit)="onEdit($event)"
+        (remove)="onRemove($event)" />
+    </div>
+  } @empty {
+    <div class="col-12">
+      <p class="text-center text-muted py-4">Aucun capteur trouvé.</p>
+    </div>
+  }
+</div>

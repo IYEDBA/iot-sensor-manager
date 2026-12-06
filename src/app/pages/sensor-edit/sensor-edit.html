@@ -1,0 +1,8 @@
+@if (sensor(); as s) {
+  <!-- @Input : le capteur à modifier est envoyé au formulaire -->
+  <app-sensor-form [sensor]="s" (formSubmit)="save($event)" />
+} @else {
+  <p class="text-muted">Chargement du capteur ou capteur introuvable...</p>
+}
+
+<a class="btn btn-outline-secondary mt-3" routerLink="/sensors">Cancel</a>

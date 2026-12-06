@@ -1,0 +1,35 @@
+<h3 class="mb-4">Sensor Details</h3>
+
+@if (sensor(); as s) {
+  <div class="card">
+    <div class="card-body">
+      <h5 class="card-title">{{ s.name }}</h5>
+      <dl class="row mb-0">
+        <dt class="col-sm-4">Type</dt>
+        <dd class="col-sm-8">{{ s.type }}</dd>
+
+        <dt class="col-sm-4">Location</dt>
+        <dd class="col-sm-8">{{ s.location }}</dd>
+
+        <dt class="col-sm-4">Current Value</dt>
+        <dd class="col-sm-8">{{ s.value }} {{ s.unit }}</dd>
+
+        <dt class="col-sm-4">Threshold</dt>
+        <dd class="col-sm-8">{{ s.threshold }} {{ s.unit }}</dd>
+
+        <dt class="col-sm-4">Status</dt>
+        <dd class="col-sm-8"><span class="badge" [class]="'badge ' + badgeClass(s.status)">{{ s.status }}</span></dd>
+
+        <dt class="col-sm-4">Created</dt>
+        <dd class="col-sm-8">{{ s.createdAt | date: 'medium' }}</dd>
+      </dl>
+    </div>
+    <div class="card-footer">
+      <a class="btn btn-outline-secondary me-2" routerLink="/sensors">Back to list</a>
+      <a class="btn btn-warning" [routerLink]="['/sensors/edit', s.id]">Edit</a>
+    </div>
+  </div>
+} @else {
+  <p class="text-muted">Chargement du capteur ou capteur introuvable...</p>
+  <a class="btn btn-outline-secondary" routerLink="/sensors">Back to list</a>
+}
