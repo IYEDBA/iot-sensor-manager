@@ -1,5 +1,5 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
 
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { SensorCard } from './sensor-card';
 
 describe('SensorCard', () => {
@@ -13,6 +13,12 @@ describe('SensorCard', () => {
 
     fixture = TestBed.createComponent(SensorCard);
     component = fixture.componentInstance;
+
+    fixture.componentRef.setInput('sensor', {
+      status: 'online'
+    });
+
+    fixture.detectChanges();
     await fixture.whenStable();
   });
 
